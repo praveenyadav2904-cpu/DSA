@@ -10,18 +10,20 @@
  */
 class Solution {
 public:
+   ListNode * reverse(ListNode *curr, ListNode * prev){
+    if(curr==NULL){
+        return prev;
+    }
+    ListNode * fut=curr->next;
+    curr->next=prev;
+    
+    return reverse(fut,curr);
+   }
     ListNode* reverseList(ListNode* head) {
-        ListNode* curr=head;
-        ListNode* prev=NULL;
-        ListNode* fut=NULL;
+        ListNode *curr=head;
+       ListNode *prev=NULL;
 
-        while(curr){
-            fut=curr->next;
-            curr->next=prev;
-            prev=curr;
-            curr=fut;
-        } 
-        head=prev;
+        head=reverse(curr,prev);
         return head;
     }
 };
