@@ -16,6 +16,7 @@ class Solution {
         return head;
       else if (head->next == NULL) {
         delete head;
+        head=NULL;
         return head;
       }
 
@@ -25,6 +26,7 @@ class Solution {
           size++;
         temp = temp->next;
       }
+     
       size /= 2;
       temp = head;
       Node *prev = NULL;
