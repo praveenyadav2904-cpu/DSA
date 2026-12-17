@@ -26,9 +26,9 @@ class Solution {
         Node *slow = head;
         Node *fast = head;
 
-        while (fast->next != NULL) {
+        while (fast->next != NULL && fast->next->next!=NULL) {
           slow = slow->next;
-          fast = fast->next->next;
+            fast = fast->next->next;
         }
         Node *curr = new Node(x);
         curr->next = slow->next;
