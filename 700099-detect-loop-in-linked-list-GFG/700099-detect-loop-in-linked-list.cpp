@@ -21,13 +21,13 @@ class Solution {
     }
     bool detectLoop(Node *head) {
       // code here
-      vector<Node *> visited;
+     unordered_map<Node*,bool>visited;
       Node *curr = head;
 
       while (curr) {
-        if (check(visited, curr))
+        if (visited[curr]==1)
           return 1;
-        visited.push_back(curr);
+        visited[curr]=1;
         curr = curr->next;
       }
       return 0;
