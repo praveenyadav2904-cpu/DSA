@@ -26,21 +26,18 @@ class Solution {
       }
       if (fast == NULL || fast->next == NULL)
         return;
-
-      slow = head;
-      if (slow == fast) {
-           while(fast->next !=slow){
-               fast=fast->next;
-           }
-           fast->next=NULL;
-      } 
-      else {
-          while(slow->next!=fast->next){
-              slow=slow->next;
-              fast=fast->next;
-          }
-          fast->next=NULL;
+      
+      slow=head;
+      while(slow!=fast){
+          slow=slow->next;
+          fast=fast->next;
       }
+      while(fast->next !=slow){
+          fast=fast->next;
+      }
+      fast->next=NULL;
+      
+      
     }
 };
 
