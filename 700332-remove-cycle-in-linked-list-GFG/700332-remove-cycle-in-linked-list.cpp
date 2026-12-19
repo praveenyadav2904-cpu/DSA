@@ -29,7 +29,7 @@ class Solution {
 
       slow = head;
       if (slow == fast) {
-           while(fast->next !=NULL){
+           while(fast->next !=slow){
                fast=fast->next;
            }
            fast->next=NULL;
